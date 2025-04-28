@@ -27,7 +27,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({ products }) => {
 
   return (
     <>
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 p-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 p-4 ">
         {products.map((product) => (
          <div className="max-w-sm bg-white dark:bg-slate-900
          shadow-neutral-700 dark:shadow-neutral-500
@@ -41,7 +41,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({ products }) => {
           width={600}
             src={product.image}
             alt='adsf'
-            className="w-full h-48 object-contain rounded-xl"
+            className="w-full h-48 object-contain rounded-xl pt-5"
           />
           <div className="p-4 flex-row h-1/4">
             <h3 className="text-lg font-semibold dark:text-white text-gray-800">{product.name}</h3>

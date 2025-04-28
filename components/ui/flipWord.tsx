@@ -1,11 +1,8 @@
 "use client";
 import React, { useCallback, useEffect, useState } from "react";
-
-import { AnimatePresence, motion, } from "motion/react";
-
+import { AnimatePresence, motion } from "motion/react";
 import { cn } from "@/lib/utils";
-
-import { title} from "@/components/primitives";
+import { title } from "@/components/primitives";
 
 export const FlipWords = ({
   words,

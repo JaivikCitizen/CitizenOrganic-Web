@@ -80,12 +80,11 @@ export default function BlogPage() {
       ),
     },
   ];
-  
   return (
     <div>
       <h1 className={title()}>Blog</h1>
       <div className="p-6">
-        <BlogModal blogs={blogs} />;
+        <BlogModal blogs={blogs} />
       </div>
     </div>
   );

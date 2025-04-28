@@ -1,12 +1,10 @@
 "use client";
-
+import { title } from "@/components/primitives";
+import { Timeline } from "@/components/ux/timeline";
 import Image from "next/image";
-
 import { useEffect } from "react";
 import { motion } from "framer-motion"; // Import Framer Motion
 import { Divider } from "@heroui/divider";
-import { Timeline } from "@/components/ux/timeline";
-import { title } from "@/components/primitives";
 export default function AboutPage() {
   const data = [
     {
@@ -38,23 +36,23 @@ export default function AboutPage() {
             We&apos;re growing. We&apos;re growing a better future.
           </p>
           <div className="grid grid-cols-2 gap-4">
-            <Image
-              src="/images/2025-app.jpg"
+            <Image width={10} height={20}
+              src="/market1.jpg"
               alt="App launch"
               className="h-20 w-full rounded-lg object-cover shadow-md md:h-44 lg:h-60"
             />
-            <Image
-              src="/images/2025-farmer-training.jpg"
+            <Image width={10} height={20}
+              src="/basket.jpg"
               alt="Farmer training"
               className="h-20 w-full rounded-lg object-cover shadow-md md:h-44 lg:h-60"
             />
-            <Image
-              src="/images/2025-delivery-truck.jpg"
+            <Image width={10} height={20}
+              src="basket2.jpg"
               alt="App delivery van"
               className="h-20 w-full rounded-lg object-cover shadow-md md:h-44 lg:h-60"
             />
-            <Image
-              src="/images/2025-feedback.jpg"
+            <Image width={10} height={20}
+              src="/basket3.jpg"
               alt="App user feedback"
               className="h-20 w-full rounded-lg object-cover shadow-md md:h-44 lg:h-60"
             />
@@ -74,23 +72,23 @@ export default function AboutPage() {
             zero-waste habits.
           </p>
           <div className="grid grid-cols-2 gap-4">
-            <Image
-              src="/images/2024-community.jpg"
+            <Image width={10} height={20}
+              src="/bg.jpg"
               alt="Community event"
               className="h-20 w-full rounded-lg object-cover shadow-md md:h-44 lg:h-60"
             />
-            <Image
-              src="/images/2024-farmers-200.jpg"
+            <Image width={10} height={20}
+              src="/mainimg.jpg"
               alt="200 farmers"
               className="h-20 w-full rounded-lg object-cover shadow-md md:h-44 lg:h-60"
             />
-            <Image
-              src="/images/2024-education.jpg"
+            <Image width={10} height={20}
+              src="/basket.jpg"
               alt="Education programs"
               className="h-20 w-full rounded-lg object-cover shadow-md md:h-44 lg:h-60"
             />
-            <Image
-              src="/images/2024-organic-promo.jpg"
+            <Image width={10} height={20}
+              src="/basket2.jpg"
               alt="Promotional stall"
               className="h-20 w-full rounded-lg object-cover shadow-md md:h-44 lg:h-60"
             />
@@ -110,23 +108,23 @@ export default function AboutPage() {
             sustainability efforts.
           </p>
           <div className="grid grid-cols-2 gap-4">
-            <Image
-              src="/images/2024-solar.jpg"
+            <Image width={10} height={20}
+              src="/basket3.jpg"
               alt="Solar unit"
               className="h-20 w-full rounded-lg object-cover shadow-md md:h-44 lg:h-60"
             />
-            <Image
-              src="/images/2024-delivery.jpg"
+            <Image width={10} height={20}
+              src="/market1.jpg"
               alt="City delivery"
               className="h-20 w-full rounded-lg object-cover shadow-md md:h-44 lg:h-60"
             />
-            <Image
-              src="/images/2024-fleet.jpg"
+            <Image width={10} height={20}
+              src="/gobhi.jpg"
               alt="Delivery fleet"
               className="h-20 w-full rounded-lg object-cover shadow-md md:h-44 lg:h-60"
             />
-            <Image
-              src="/images/2024-cold-storage.jpg"
+            <Image width={10} height={20}
+              src="/brocli.jpg"
               alt="Cold storage"
               className="h-20 w-full rounded-lg object-cover shadow-md md:h-44 lg:h-60"
             />
@@ -146,23 +144,23 @@ export default function AboutPage() {
             the foundation of trust.
           </p>
           <div className="grid grid-cols-2 gap-4">
-            <Image
-              src="/images/2024-box-launch.jpg"
+            <Image width={10} height={20}
+              src="/basket.jpg"
               alt="Subscription box"
               className="h-20 w-full rounded-lg object-cover shadow-md md:h-44 lg:h-60"
             />
-            <Image
-              src="/images/2024-website.jpg"
+            <Image width={10} height={20}
+              src="/basket2.jpg"
               alt="Website launch"
               className="h-20 w-full rounded-lg object-cover shadow-md md:h-44 lg:h-60"
             />
-            <Image
-              src="/images/2024-farmers.jpg"
+            <Image width={10} height={20}
+              src="/basket3.jpg"
               alt="Farmer partners"
               className="h-20 w-full rounded-lg object-cover shadow-md md:h-44 lg:h-60"
             />
-            <Image
-              src="/images/2024-packaging.jpg"
+            <Image width={10} height={20}
+              src="/market1.jpg"
               alt="Packaging design"
               className="h-20 w-full rounded-lg object-cover shadow-md md:h-44 lg:h-60"
             />
@@ -182,23 +180,23 @@ export default function AboutPage() {
             movement.
           </p>
           <div className="grid grid-cols-2 gap-4">
-            <Image
-              src="/images/2023-launch.jpg"
+            <Image width={10} height={20}
+              src="/basket.jpg"
               alt="Launch"
               className="h-20 w-full rounded-lg object-cover shadow-md md:h-44 lg:h-60"
             />
-            <Image
-              src="/images/2023-farmers.jpg"
+            <Image width={10} height={20}
+              src="/basket3.jpg"
               alt="Farmer meetup"
               className="h-20 w-full rounded-lg object-cover shadow-md md:h-44 lg:h-60"
             />
-            <Image
-              src="/images/2023-market.jpg"
+            <Image width={10} height={20}
+              src="/basket2.jpg"
               alt="Market debut"
               className="h-20 w-full rounded-lg object-cover shadow-md md:h-44 lg:h-60"
             />
-            <Image
-              src="/images/2023-team.jpg"
+            <Image width={10} height={20}
+              src="/market1.jpg"
               alt="Team"
               className="h-20 w-full rounded-lg object-cover shadow-md md:h-44 lg:h-60"
             />

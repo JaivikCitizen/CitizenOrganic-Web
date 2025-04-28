@@ -26,7 +26,10 @@ export const BlogModal: React.FC<BlogModalProps> = ({
           <div
             key={blog.id}
             onClick={() => setSelectedBlog(blog)}
-            className="cursor-pointer rounded-xl overflow-hidden shadow-2xl hover:shadow-xl transition duration-300 bg-white dark:bg-neutral-800 pt-3 "
+            className="cursor-pointer rounded-xl overflow-hidden shadow-l 
+            hover:shadow-xl dark:shadow-green-400
+            shadow-neutral-900
+            transition duration-300 bg-white dark:bg-neutral-800 pt-3 "
           >
             <Image
               src={blog.thumbnail}

@@ -4,9 +4,7 @@ import {
   useTransform,
   motion,
 } from "motion/react";
-
 import React, { useEffect, useRef, useState } from "react";
-
 import { FlipWords } from "../ui/flipWord";
 
 interface TimelineEntry {

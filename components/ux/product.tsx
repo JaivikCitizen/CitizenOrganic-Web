@@ -87,3 +87,4 @@ export const products = [
     FoodJourny:"lorem43m ipsum dolor sit amet consectetur adipisicing elit. Quisquam, voluptatibus.',"
   },
 ];
+
