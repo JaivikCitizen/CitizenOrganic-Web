@@ -226,7 +226,7 @@ export const NavIcon = (props: IconSvgProps) => (
       fill="currentColor"
       fillRule="evenodd"
       clipRule="evenodd"
-    ></path>
+    />
   </svg>
 );
 

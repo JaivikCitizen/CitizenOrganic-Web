@@ -18,7 +18,6 @@ import { siteConfig } from "@/config/site";
 import { ThemeSwitch } from "@/components/theme-switch";
 import {
   TwitterIcon,
-  HeartFilledIcon,
   SearchIcon,
   Logo,
   InstagramIcon,

@@ -95,13 +95,13 @@ export const ProductModal: React.FC<ProductModalProps> = ({ products }) => {
         <div className="sm:w-1/3 text-center dark:text-white sm:pr-8 sm:py-4">
           <div className="w-20 h-20 rounded-full inline-flex items-center justify-center bg-gray-200 text-gray-400">
             <svg fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" className="w-10 h-10" viewBox="0 0 24 24">
-              <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"></path>
-              <circle cx="12" cy="7" r="4"></circle>
+              <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/>
+              <circle cx="12" cy="7" r="4"/>
             </svg>
           </div>
           <div className="flex flex-col items-center text-center justify-center">
             <h2 className="font-large title-font mt-4 text-gray-900 dark:text-white text-2xl">{selectedProduct.FName}</h2>
-            <div className="w-12 h-1 bg-indigo-500 rounded mt-1 mb-4"></div>
+            <div className="w-12 h-1 bg-indigo-500 rounded mt-1 mb-4"/>
             <p className="text-base">{selectedProduct.FDescription}.</p>
           </div>
         </div>
@@ -110,7 +110,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({ products }) => {
           <Link href='https://www.github.com/Var6'>
           <span className="text-green-500 inline-flex items-center">Add to Cart
             <svg fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" className="w-4 h-4 ml-2" viewBox="0 0 24 24">
-              <path d="M5 12h14M12 5l7 7-7 7"></path>
+              <path d="M5 12h14M12 5l7 7-7 7"/>
             </svg>
           </span>
           </Link>

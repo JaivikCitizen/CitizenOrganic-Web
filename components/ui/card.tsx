@@ -1,6 +1,5 @@
 import { Button } from "@heroui/button";
 import Image from "next/image";
-import Link from "next/link";
 import React from "react";
 
 interface ProductCardProps {
@@ -11,7 +10,9 @@ interface ProductCardProps {
   description?: React.FunctionComponent;
 }
 
-const ProductCard: React.FC<ProductCardProps> = ({id, image, name, price, description }) => {
+const ProductCard: React.FC<ProductCardProps> = ({ image, name, price }) => {
+
+  
   return (
     <div className="max-w-sm bg-white dark:bg-slate-900
      shadow-neutral-700 dark:shadow-neutral-500
