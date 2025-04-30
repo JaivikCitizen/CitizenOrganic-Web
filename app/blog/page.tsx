@@ -1,6 +1,5 @@
 "use client";
 import { BlogModal } from "@/components/ux/blogs";
-import { title } from "@/components/primitives";
 export default function BlogPage() {
   const blogs = [
     {

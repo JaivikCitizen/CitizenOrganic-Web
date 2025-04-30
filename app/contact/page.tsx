@@ -1,4 +1,3 @@
-import { title } from "@/components/primitives";
 import Link from "next/link";
 
 export default function PricingPage() {
