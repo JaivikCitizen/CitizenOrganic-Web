@@ -5,15 +5,14 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 
 export default function CartPage() {
-  const { cart, total, removeFromCart, updateQuantity, clearCart } = useCart();
+  const { cart, total, removeFromCart, updateQuantity } = useCart();
   const router = useRouter();
 
   const handleCheckout = () => {
-    alert("Proceeding to checkout...");
-    clearCart();
-    router.push("/thank-you"); // Redirect to a thank-you page after checkout
+    router.push("/checkout"); // Redirect to a thank-you page after checkout
   };
-
+  console.log(cart);
+  
   return (
     <div className="p-6">
       <h1 className="text-3xl font-bold mb-6 text-center">Your Cart</h1>

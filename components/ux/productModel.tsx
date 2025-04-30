@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
-import { Button } from "@heroui/button";
+import { Button, ButtonGroup } from "@heroui/button";
 import { Divider } from "@heroui/divider";
 import { useCart } from "@/context/CartContext";
 
@@ -24,7 +24,12 @@ interface ProductModalProps {
 
 export const ProductModal: React.FC<ProductModalProps> = ({ products }) => {
   const [selectedProduct, setSelectedProduct] = useState<product | null>(null);
-  const { addToCart } = useCart(); // Destructure addToCart from useCart
+  const { cart, addToCart, updateQuantity } = useCart();
+
+  const getQuantity = (productId: number) => {
+    const item = cart.find((item) => item.id === productId);
+    return item ? item.quantity : 0;
+  };
 
   return (
     <>
@@ -48,25 +53,52 @@ export const ProductModal: React.FC<ProductModalProps> = ({ products }) => {
               <p className="text-green-600 text-xl font-bold mt-2">
                 {product.price}
               </p>
-              <Button
-                color="primary"
-                onClick={() =>
-                  addToCart({
-                    id: product.id,
-                    name: product.name,
-                    price: parseFloat(
-                      product.price.replace("₹", "").replace(" / kg", "")
-                    ),
-                    quantity: 1,
-                  })
-                }
-              >
-                Add to Cart
-              </Button>
+
+              {getQuantity(product.id) === 0 ? (
+                <Button
+                  color="primary"
+                  onClick={() =>
+                    addToCart({
+                      id: product.id,
+                      name: product.name,
+                      price: parseFloat(
+                        product.price.replace("₹", "").replace(" / kg", "")
+                      ),
+                      quantity: 1,
+                    })
+                  }
+                >
+                  Add to Cart
+                </Button>
+              ) : (
+                <div className="flex items-center space-x-2 mt-2">
+                  <ButtonGroup isDisabled={false} className="text-bold">
+                  <Button
+                    onClick={() =>
+                      updateQuantity(
+                        product.id,
+                        Math.max(0, getQuantity(product.id) - 1)
+                      )
+                    }
+                    >
+                    -
+                  </Button>
+                 
+                    <Button>{getQuantity(product.id)}</Button>
+                  <Button
+                    onClick={() =>
+                      updateQuantity(product.id, getQuantity(product.id) + 1)
+                    }
+                    >
+                    +
+                  </Button>
+                  </ButtonGroup>
+                </div>
+              )}
 
               <Button
                 color="secondary"
-                className="ml-2"
+                className="ml-2 mt-2"
                 variant="bordered"
                 onClick={() => setSelectedProduct(product)}
               >
@@ -147,24 +179,56 @@ export const ProductModal: React.FC<ProductModalProps> = ({ products }) => {
                         <p className="leading-relaxed text-lg mb-4">
                           {selectedProduct.FoodJourny}.
                         </p>
-                        <Button
-                          color="primary"
-                          onClick={() => {
-                            addToCart({
-                              id: selectedProduct.id,
-                              name: selectedProduct.name,
-                              price: parseFloat(
-                                selectedProduct.price
-                                  .replace("₹", "")
-                                  .replace(" / kg", "")
-                              ),
-                              quantity: 1,
-                            });
-                            setSelectedProduct(null);
-                          }}
-                        >
-                          Add to Cart
-                        </Button>
+
+                        {getQuantity(selectedProduct.id) === 0 ? (
+                          <Button
+                            color="primary"
+                            onClick={() => {
+                              addToCart({
+                                id: selectedProduct.id,
+                                name: selectedProduct.name,
+                                price: parseFloat(
+                                  selectedProduct.price
+                                    .replace("₹", "")
+                                    .replace(" / kg", "")
+                                ),
+                                quantity: 1,
+                              });
+                              setSelectedProduct(null);
+                            }}
+                          >
+                            Add to Cart
+                          </Button>
+                        ) : (
+                          <div className="flex items-center space-x-2">
+                            <Button
+                              onClick={() =>
+                                updateQuantity(
+                                  selectedProduct.id,
+                                  Math.max(
+                                    0,
+                                    getQuantity(selectedProduct.id) - 1
+                                  )
+                                )
+                              }
+                            >
+                              -
+                            </Button>
+                            <span className="font-medium dark:text-white">
+                              {getQuantity(selectedProduct.id)}
+                            </span>
+                            <Button
+                              onClick={() =>
+                                updateQuantity(
+                                  selectedProduct.id,
+                                  getQuantity(selectedProduct.id) + 1
+                                )
+                              }
+                            >
+                              +
+                            </Button>
+                          </div>
+                        )}
                       </div>
                     </div>
                   </div>

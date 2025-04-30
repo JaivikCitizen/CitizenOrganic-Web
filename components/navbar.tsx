@@ -1,3 +1,4 @@
+'use client';
 import {
   Navbar as HeroUINavbar,
   NavbarContent,
@@ -23,8 +24,10 @@ import {
   InstagramIcon,
   FacebookIcon,
 } from "@/components/icons";
-
+import { useCart } from "@/context/CartContext";
+import { Button } from "@heroui/button";
 export const Navbar = () => {
+  const {cart} = useCart();
   const searchInput = (
     <Input
       aria-label="Search"
@@ -70,6 +73,7 @@ export const Navbar = () => {
               </NextLink>
             </NavbarItem>
           ))}
+          
         </ul>
       </NavbarContent>
 
@@ -93,7 +97,12 @@ export const Navbar = () => {
           </Link>
           <ThemeSwitch />
         </NavbarItem>
-        <NavbarItem className="hidden lg:flex">{searchInput}</NavbarItem>
+       { <Link href="/cart">
+        <Button color="primary" size="sm" >
+          Cart {cart.length ==0?'':cart.length}
+        </Button>
+        </Link>}
+        {/* <NavbarItem className="hidden lg:flex">{searchInput}</NavbarItem> */}
       </NavbarContent>
 
       <NavbarContent className="sm:hidden basis-1 pl-4" justify="end">

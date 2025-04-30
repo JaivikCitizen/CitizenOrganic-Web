@@ -25,10 +25,6 @@ export const siteConfig = {
       label: "About Us",
       href: "/about",
     },
-    {
-      label: "Cart",
-      href: "/cart",
-    },
   ],
   navMenuItems: [
     {
@@ -54,7 +50,7 @@ export const siteConfig = {
     },
   ],
   links: {
-    twitter: "https://twitter.com/hero_ui",
+    twitter: "https://github.com/var6",
     facebook: "",
     instagram: "",
   },

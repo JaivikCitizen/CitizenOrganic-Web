@@ -1,7 +1,8 @@
 'use client';
 import React, { createContext, useContext, useState, useEffect } from "react";
 
-interface CartItem {
+// Exporting CartItem so it can be imported in other files
+export interface CartItem {
   id: number;
   name: string;
   price: number;
@@ -57,11 +58,14 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   const updateQuantity = (id: number, quantity: number) => {
-    setCart((prevCart) =>
-      prevCart.map((item) =>
+    setCart((prevCart) => {
+      if (quantity <= 0) {
+        return prevCart.filter((item) => item.id !== id); // Remove item if quantity is 0
+      }
+      return prevCart.map((item) =>
         item.id === id ? { ...item, quantity } : item
-      )
-    );
+      );
+    });
   };
 
   const clearCart = () => {
