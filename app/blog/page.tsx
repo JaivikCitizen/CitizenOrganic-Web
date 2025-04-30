@@ -6,7 +6,7 @@ export default function BlogPage() {
     {
       id: 1,
       title: "How We Built CitizenJaivik",
-      thumbnail: "/brocli.jpg",
+      thumbnail: "/Broccoli.jpg",
       content: () => (
         <p>
           Lorem ipsum dolor sit amet, consectetur adipiscing elit. Pellentesque
@@ -82,7 +82,6 @@ export default function BlogPage() {
   ];
   return (
     <div>
-      <h1 className={title()}>Blog</h1>
       <div className="p-6">
         <BlogModal blogs={blogs} />
       </div>

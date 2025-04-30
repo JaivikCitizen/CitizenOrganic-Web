@@ -66,7 +66,7 @@ export default function Home() {
     },
   ];
   return (
-    <div>
+    <div className="px-8 mx-auto">
       {/* 1st Section */}
       <section className="flex flex-col items-center justify-center gap-4 py-8 md:py-10 border-2 dark:text-black border-black bg-[url(/bg.jpg)] bg-cover bg-center">
         <div className="inline-block max-w-xl text-left">

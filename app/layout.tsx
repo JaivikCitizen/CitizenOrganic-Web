@@ -8,6 +8,7 @@ import { siteConfig } from "@/config/site";
 import { fontSans } from "@/config/fonts";
 import { Navbar } from "@/components/navbar";
 import Footer from "@/components/footer";
+import { CartProvider } from "@/context/CartContext";
 
 export const metadata: Metadata = {
   title: {
@@ -42,13 +43,15 @@ export default function RootLayout({
         )}
       >
         <Providers themeProps={{ attribute: "class", defaultTheme: "dark" }}>
-          <div className="relative flex flex-col h-screen">
+          <CartProvider>
+          <div className="relative flex-col h-screen">
             <Navbar />
-            <main className="container mx-auto  pt-16 px-6 flex-grow">
+            <main className="container flex-grow">
               {children}
             </main>
             <Footer />
           </div>
+          </CartProvider>
         </Providers>
       </body>
     </html>

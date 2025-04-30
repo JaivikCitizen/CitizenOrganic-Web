@@ -20,7 +20,7 @@ export const products = [
     id: 2,
     name: "Broccoli",
     price: "₹80 / kg",
-    image: "/brocli.jpg",
+    image: "/broccoli.jpg",
     content: () => (
       <p>
         Crunchy <strong>broccoli</strong>, rich in vitamins and minerals, perfect for your healthy meals.
@@ -76,7 +76,7 @@ export const products = [
     id: 6,
     name: "Cauliflower",
     price: "₹60 / kg",
-    image: "/gobhi.jpg",
+    image: "/Cauliflower.jpg",
     content: () => (
       <p>
         Fresh <strong>cauliflower</strong> ready for your favorite dishes — from stir-fries to curries!
