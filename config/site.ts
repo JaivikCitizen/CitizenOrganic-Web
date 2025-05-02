@@ -5,10 +5,6 @@ export const siteConfig = {
   description: "Make Your life More Happy, Healthy, Fit and Long",
   navItems: [
     {
-      label: "Home",
-      href: "/",
-    },
-    {
       label: "Vegitables",
       href: "/vegitables",
     },
@@ -27,10 +23,6 @@ export const siteConfig = {
     },
   ],
   navMenuItems: [
-    {
-      label: "Home",
-      href: "/",
-    },
     {
       label: "Vegitables",
       href: "/vegitables",

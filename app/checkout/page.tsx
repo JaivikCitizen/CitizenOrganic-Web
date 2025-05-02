@@ -51,9 +51,7 @@ export default function CheckoutPage() {
     });
 
     if (success) {
-      alert("Order placed successfully!");
-      alert("A confirmation email has been sent to you.");
-      clearCart();  // Clear the cart after placing the order
+           clearCart();  // Clear the cart after placing the order
       router.push("/thank-you");  // Navigate to the Thank You page
     } else {
       alert("Failed to send order. Please try again.");
