@@ -24,12 +24,18 @@ import {
 import { useCart } from "@/context/CartContext";
 import { Button } from "@heroui/button";
 import { ShoppingCart } from "lucide-react";
+import { useState } from "react";
+
 export const Navbar = () => {
-  const {cart} = useCart();
-  
+  const { cart } = useCart();
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  const handleMenuToggle = () => setIsMenuOpen(!isMenuOpen);
+  const handleMenuClose = () => setIsMenuOpen(false);
+
   return (
     <HeroUINavbar maxWidth="xl" position="sticky">
-      <NavbarContent className="basis-1/5 sm:basis-full" justify="start">
+      <NavbarContent className="basis-1/5 md:basis-full" justify="start">
         <NavbarBrand as="li" className="gap-3 max-w-fit">
           <NextLink className="flex justify-start items-center gap-1" href="/">
             <Logo />
@@ -44,30 +50,21 @@ export const Navbar = () => {
                   linkStyles({ color: "foreground" }),
                   "data-[active=true]:text-primary data-[active=true]:font-medium text-xl",
                 )}
-                color="foreground"
                 href={item.href}
               >
                 {item.label}
               </NextLink>
             </NavbarItem>
           ))}
-          
         </ul>
       </NavbarContent>
 
-      <NavbarContent
-        className="hidden sm:flex basis-1/5 sm:basis-full"
-        justify="end"
-      >
-        <NavbarItem className="hidden sm:flex gap-2">
-          <Link
-            isExternal
-            aria-label="Discord"
-            href={siteConfig.links.instagram}
-          >
+      <NavbarContent className="hidden md:flex basis-1/5 md:basis-full" justify="end">
+        <NavbarItem className="hidden md:flex gap-2">
+          <Link isExternal aria-label="Instagram" href={siteConfig.links.instagram}>
             <InstagramIcon className="text-default-500" />
           </Link>
-          <Link isExternal aria-label="Github" href={siteConfig.links.facebook}>
+          <Link isExternal aria-label="Facebook" href={siteConfig.links.facebook}>
             <FacebookIcon className="text-default-500" />
           </Link>
           <Link isExternal aria-label="Twitter" href={siteConfig.links.twitter}>
@@ -75,44 +72,44 @@ export const Navbar = () => {
           </Link>
           <ThemeSwitch />
         </NavbarItem>
-       { <Link href="/cart">
-        <Button color="primary" size="sm" >
-        <ShoppingCart className="w-5 h-5" />
-          Cart {cart.length ==0?'':cart.length}
-        </Button>
-        </Link>}
-        {/* <NavbarItem className="hidden lg:flex">{searchInput}</NavbarItem> */}
-      </NavbarContent>
-
-      <NavbarContent className="sm:hidden basis-1 pl-4" justify="end">
-        <Link isExternal aria-label="Github" href={siteConfig.links.instagram}>
-          <InstagramIcon className="text-default-500" />
+        <Link href="/cart">
+          <Button color="primary" size="sm">
+            <ShoppingCart className="w-5 h-5" />
+            Cart {cart.length === 0 ? '' : cart.length}
+          </Button>
         </Link>
-        <ThemeSwitch />
-        <NavbarMenuToggle />
       </NavbarContent>
 
-      <NavbarMenu>
-        <div className="mx-4 mt-2 flex flex-col gap-2">
-          {siteConfig.navMenuItems.map((item, index) => (
-            <NavbarMenuItem key={`${item}-${index}`}>
-              <Link
-                color={
-                  index === 2
-                    ? "primary"
-                    : index === siteConfig.navMenuItems.length - 1
+      {/* Mobile menu toggle button (visible on md and below) */}
+      <NavbarContent className="lg:hidden basis-1 pl-4" justify="end">
+        <NavbarMenuToggle onClick={handleMenuToggle} />
+      </NavbarContent>
+
+      {/* Mobile Menu (shown conditionally) */}
+      {isMenuOpen && (
+        <NavbarMenu className="block lg:hidden">
+          <div className="mx-4 mt-2 flex flex-col gap-2">
+            {siteConfig.navMenuItems.map((item, index) => (
+              <NavbarMenuItem key={`${item.href}-${index}`}>
+                <Link
+                  href={item.href}
+                  size="lg"
+                  color={
+                    index === 2
+                      ? "primary"
+                      : index === siteConfig.navMenuItems.length - 1
                       ? "danger"
                       : "foreground"
-                }
-                href={item.href}
-                size="lg"
-              >
-                {item.label}
-              </Link>
-            </NavbarMenuItem>
-          ))}
-        </div>
-      </NavbarMenu>
+                  }
+                  onClick={handleMenuClose}
+                >
+                  {item.label}
+                </Link>
+              </NavbarMenuItem>
+            ))}
+          </div>
+        </NavbarMenu>
+      )}
     </HeroUINavbar>
   );
 };
