@@ -17,7 +17,7 @@ const Homeblog = ({ main, sub, image }: HomeblogProps) => {
         </div>
       )}
       <span className="text-md text-green-600 font-bold">{main}</span>
-      <p>{sub}</p>
+      <p className="dark:text-neutral-200">{sub}</p>
       
     </div>
   );

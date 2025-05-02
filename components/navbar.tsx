@@ -23,6 +23,7 @@ import {
 } from "@/components/icons";
 import { useCart } from "@/context/CartContext";
 import { Button } from "@heroui/button";
+import { ShoppingCart } from "lucide-react";
 export const Navbar = () => {
   const {cart} = useCart();
   
@@ -41,7 +42,7 @@ export const Navbar = () => {
               <NextLink
                 className={clsx(
                   linkStyles({ color: "foreground" }),
-                  "data-[active=true]:text-primary data-[active=true]:font-medium",
+                  "data-[active=true]:text-primary data-[active=true]:font-medium text-xl",
                 )}
                 color="foreground"
                 href={item.href}
@@ -76,6 +77,7 @@ export const Navbar = () => {
         </NavbarItem>
        { <Link href="/cart">
         <Button color="primary" size="sm" >
+        <ShoppingCart className="w-5 h-5" />
           Cart {cart.length ==0?'':cart.length}
         </Button>
         </Link>}

@@ -16,10 +16,10 @@ const Footer = () => {
     </div>
     <div className="flex-grow flex flex-wrap md:pl-20 -mb-10 md:mt-0 mt-10 md:text-left text-center">
       <div className="lg:w-1/4 md:w-1/2 w-full px-4">
-        <h2 className="title-font font-medium text-gray-900 tracking-widest text-sm mb-3">CATEGORIES</h2>
+        <h2 className="title-font font-medium text-gray-900 tracking-widest text-sm mb-3">Vegetables</h2>
         <nav className="list-none mb-10">
           <li>
-            <Link href={''} className="text-gray-600 hover:text-gray-800">First Link</Link>
+            <Link href={'/vegitables'} className="text-gray-600 hover:text-gray-800">Vegetables</Link>
           </li>
           <li>
             <Link href={''} className="text-gray-600 hover:text-gray-800">Second Link</Link>
@@ -33,10 +33,10 @@ const Footer = () => {
         </nav>
       </div>
       <div className="lg:w-1/4 md:w-1/2 w-full px-4">
-        <h2 className="title-font font-medium text-gray-900 tracking-widest text-sm mb-3">CATEGORIES</h2>
+        <h2 className="title-font font-medium text-gray-900 tracking-widest text-sm mb-3">Blogs</h2>
         <nav className="list-none mb-10">
           <li>
-            <Link href={''} className="text-gray-600 hover:text-gray-800">First Link</Link>
+            <Link href={'/blog'} className="text-gray-600 hover:text-gray-800">Blogs</Link>
           </li>
           <li>
             <Link href={''} className="text-gray-600 hover:text-gray-800">Second Link</Link>
@@ -50,10 +50,10 @@ const Footer = () => {
         </nav>
       </div>
       <div className="lg:w-1/4 md:w-1/2 w-full px-4">
-        <h2 className="title-font font-medium text-gray-900 tracking-widest text-sm mb-3">CATEGORIES</h2>
+        <h2 className="title-font font-medium text-gray-900 tracking-widest text-sm mb-3">About Us</h2>
         <nav className="list-none mb-10">
           <li>
-            <Link href={''} className="text-gray-600 hover:text-gray-800">First Link</Link>
+            <Link href={'/about'} className="text-gray-600 hover:text-gray-800">About Us</Link>
           </li>
           <li>
             <Link href={''} className="text-gray-600 hover:text-gray-800">Second Link</Link>
@@ -67,10 +67,10 @@ const Footer = () => {
         </nav>
       </div>
       <div className="lg:w-1/4 md:w-1/2 w-full px-4">
-        <h2 className="title-font font-medium text-gray-900 tracking-widest text-sm mb-3">CATEGORIES</h2>
+        <h2 className="title-font font-medium text-gray-900 tracking-widest text-sm mb-3">Contact Us</h2>
         <nav className="list-none mb-10">
           <li>
-            <Link href={''} className="text-gray-600 hover:text-gray-800">First Link</Link>
+            <Link href={'https://www.github.com/var6'} className="text-gray-600 hover:text-gray-800">Developer</Link>
           </li>
           <li>
             <Link href={''} className="text-gray-600 hover:text-gray-800">Second Link</Link>

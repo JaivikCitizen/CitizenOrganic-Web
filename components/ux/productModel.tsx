@@ -171,13 +171,13 @@ export const ProductModal: React.FC<ProductModalProps> = ({ products }) => {
                           </h2>
                           <div className="w-12 h-1 bg-indigo-500 rounded mt-1 mb-4" />
                           <p className="text-base">
-                            {selectedProduct.FDescription}.
+                            {selectedProduct.FDescription}
                           </p>
                         </div>
                       </div>
                       <div className="sm:w-2/3 sm:pl-8 sm:py-8 sm:border-l border-gray-200 sm:border-t-0 border-t mt-4 pt-4 sm:mt-0 text-center sm:text-left dark:text-white">
                         <p className="leading-relaxed text-lg mb-4">
-                          {selectedProduct.FoodJourny}.
+                          {selectedProduct.FoodJourny}
                         </p>
 
                         {getQuantity(selectedProduct.id) === 0 ? (

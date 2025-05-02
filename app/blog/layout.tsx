@@ -1,4 +1,5 @@
 import { title } from "@/components/primitives";
+
 export default function BlogLayout({
   children,
 }: {
@@ -6,9 +7,17 @@ export default function BlogLayout({
 }) {
   return (
     <section className="flex flex-col items-center justify-center gap-4">
-      <h1 className={`${title()} flex py-4 mx-auto bg-[url(/mainimg.jpg)] bg-cover w-screen items-center justify-center
-            text-center h-60 dark:text-violet-700      `} >Blog</h1>
-      <div className=" text-center justify-center">{children}</div>
+      {/* Background with full width and height */}
+      <div className="w-screen h-60 bg-[url(/mainimg.jpg)] bg-cover bg-center flex items-center justify-center">
+        {/* Glass effect only behind text */}
+        <div className="bg-white/40 backdrop-blur-md px-6 py-3 rounded-xl">
+          <h1 className={`${title()} text-center dark:text-neutral-400`}>
+            Blogs
+          </h1>
+        </div>
+      </div>
+
+      <div className="text-center justify-center">{children}</div>
     </section>
   );
 }

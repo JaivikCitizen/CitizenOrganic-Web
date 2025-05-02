@@ -46,7 +46,7 @@ export default function RootLayout({
           <CartProvider>
           <div className="relative flex-col h-screen">
             <Navbar />
-            <main className="container flex-grow">
+            <main className="">
               {children}
             </main>
             <Footer />
