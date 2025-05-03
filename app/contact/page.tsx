@@ -1,6 +1,75 @@
-import Link from "next/link";
+'use client';
 
-export default function PricingPage() {
+import Link from "next/link";
+import { useRef, useState, useEffect } from "react";
+import emailjs from "@emailjs/browser";
+
+export default function ContactPage() {
+  const form = useRef<HTMLFormElement>(null);
+
+  // Form fields state
+  const [formData, setFormData] = useState({
+    user_name: '',
+    user_email: '',
+    message: ''
+  });
+
+  const [isSent, setIsSent] = useState(false);
+  const [isCooldown, setIsCooldown] = useState(false);
+  const [error, setError] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
+
+  // Update form data
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value
+    });
+  };
+
+  // Cooldown logic
+  useEffect(() => {
+    if (isCooldown) {
+      const timer = setTimeout(() => {
+        setIsCooldown(false);
+      }, 10000); // 10 seconds
+      return () => clearTimeout(timer);
+    }
+  }, [isCooldown]);
+
+  // Form submission
+  const sendEmail = (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsLoading(true);
+    setError("");
+
+    if (!form.current) return;
+
+    emailjs
+      .sendForm(
+        process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID!,
+        process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID_Contact!,
+        form.current,
+        process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY!
+      )
+      .then(
+        () => {
+          setIsSent(true);
+          setIsLoading(false);
+          setIsCooldown(true);
+          form.current?.reset();
+          setFormData({ user_name: '', user_email: '', message: '' });
+        },
+        (error) => {
+          console.error("EmailJS Error:", error);
+          setError("Something went wrong. Please try again.");
+          setIsLoading(false);
+        }
+      );
+  };
+
+  const isFormValid = formData.user_name && formData.user_email && formData.message;
+
   return (
     <div className="bg-gray-50">
       <section className="text-gray-700 body-font relative py-20 px-4">
@@ -21,8 +90,8 @@ export default function PricingPage() {
               </div>
               <div className="md:w-1/2">
                 <h2 className="text-gray-900 font-bold text-sm">EMAIL</h2>
-                <Link href="mailto:example@email.com" className="text-indigo-600 text-sm">
-                  example@email.com
+                <Link href="mailto:itsupport@citizemcooperative.in" className="text-indigo-600 text-sm">
+                  itsupport@citizemcooperative.in
                 </Link>
                 <h2 className="text-gray-900 font-bold text-sm mt-4">PHONE</h2>
                 <p className="text-sm">+91 9031656686</p>
@@ -39,7 +108,7 @@ export default function PricingPage() {
               answer all your queries.
             </p>
 
-            <form>
+            <form ref={form} onSubmit={sendEmail}>
               <div className="mb-4">
                 <label htmlFor="name" className="block text-sm font-medium text-gray-700">
                   Name
@@ -47,8 +116,11 @@ export default function PricingPage() {
                 <input
                   type="text"
                   id="name"
-                  name="name"
+                  name="user_name"
+                  value={formData.user_name}
+                  onChange={handleChange}
                   className="mt-1 w-full border border-gray-300 rounded-md px-3 py-2 text-sm focus:ring-indigo-500 focus:border-indigo-500"
+                  required
                 />
               </div>
 
@@ -59,8 +131,11 @@ export default function PricingPage() {
                 <input
                   type="email"
                   id="email"
-                  name="email"
+                  name="user_email"
+                  value={formData.user_email}
+                  onChange={handleChange}
                   className="mt-1 w-full border border-gray-300 rounded-md px-3 py-2 text-sm focus:ring-indigo-500 focus:border-indigo-500"
+                  required
                 />
               </div>
 
@@ -72,21 +147,31 @@ export default function PricingPage() {
                   id="message"
                   name="message"
                   rows={4}
+                  value={formData.message}
+                  onChange={handleChange}
                   className="mt-1 w-full border border-gray-300 rounded-md px-3 py-2 text-sm focus:ring-indigo-500 focus:border-indigo-500"
+                  required
                 ></textarea>
               </div>
 
               <button
                 type="submit"
-                className="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2 px-4 rounded-md"
+                disabled={!isFormValid || isLoading || isCooldown}
+                className={`w-full ${
+                  !isFormValid || isLoading || isCooldown
+                    ? "bg-indigo-300 cursor-not-allowed"
+                    : "bg-indigo-600 hover:bg-indigo-700"
+                } text-white font-semibold py-2 px-4 rounded-md`}
               >
-                Send Message
+                {isLoading ? "Sending..." : isCooldown ? "Wait 10 seconds..." : "Send Message"}
               </button>
             </form>
 
+            {isSent && <p className="text-green-600 text-sm mt-4">Message sent successfully!</p>}
+            {error && <p className="text-red-600 text-sm mt-4">{error}</p>}
+
             <p className="text-xs text-gray-500 mt-4">
-              Your information is safe with us. We do not share your details
-              with anyone.
+              Your information is safe with us. We do not share your details with anyone.
             </p>
           </div>
         </div>
