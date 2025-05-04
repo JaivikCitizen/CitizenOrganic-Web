@@ -17,7 +17,6 @@ import { siteConfig } from "@/config/site";
 import { ThemeSwitch } from "@/components/theme-switch";
 import {
   TwitterIcon,
-  Logo,
   InstagramIcon,
   FacebookIcon,
 } from "@/components/icons";
@@ -25,20 +24,26 @@ import { useCart } from "@/context/CartContext";
 import { Button } from "@heroui/button";
 import { ShoppingCart } from "lucide-react";
 import { useState } from "react";
+import Image from "next/image";
 
 export const Navbar = () => {
   const { cart } = useCart();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
-  const handleMenuToggle = () => setIsMenuOpen(!isMenuOpen);
-  const handleMenuClose = () => setIsMenuOpen(false);
+  const handleMenuToggle = () => {
+    setIsMenuOpen((prev) => !prev);
+  };
+
+  const handleCloseMenu = () => {
+    setIsMenuOpen(false);
+  };
 
   return (
-    <HeroUINavbar maxWidth="xl" position="sticky">
+    <HeroUINavbar maxWidth="xl" position="sticky" isMenuOpen={isMenuOpen} onMenuOpenChange={setIsMenuOpen}>
       <NavbarContent className="basis-1/5 md:basis-full" justify="start">
         <NavbarBrand as="li" className="gap-3 max-w-fit">
           <NextLink className="flex justify-start items-center gap-1" href="/">
-            <Logo />
+            <Image src={'/logo.png'} alt="Jaivik" width={50} height={50} className="rounded-full" />
             <p className="font-bold text-inherit">Jaivik</p>
           </NextLink>
         </NavbarBrand>
@@ -80,36 +85,36 @@ export const Navbar = () => {
         </Link>
       </NavbarContent>
 
-      {/* Mobile menu toggle button (visible on md and below) */}
       <NavbarContent className="lg:hidden basis-1 pl-4" justify="end">
         <NavbarMenuToggle onClick={handleMenuToggle} />
       </NavbarContent>
 
-      {/* Mobile Menu (shown conditionally) */}
-      {isMenuOpen && (
-        <NavbarMenu className="block lg:hidden">
-          <div className="mx-4 mt-2 flex flex-col gap-2">
-            {siteConfig.navMenuItems.map((item, index) => (
-              <NavbarMenuItem key={`${item.href}-${index}`}>
-                <Link
-                  href={item.href}
-                  size="lg"
-                  color={
-                    index === 2
-                      ? "primary"
-                      : index === siteConfig.navMenuItems.length - 1
-                      ? "danger"
-                      : "foreground"
-                  }
-                  onClick={handleMenuClose}
-                >
-                  {item.label}
-                </Link>
-              </NavbarMenuItem>
-            ))}
-          </div>
-        </NavbarMenu>
-      )}
+      <NavbarMenu>
+        <div className="mx-4 mt-2 flex flex-col gap-2">
+          {siteConfig.navMenuItems.map((item, index) => (
+            <NavbarMenuItem key={`${item.href}-${index}`}>
+              <Link
+                href={item.href}
+                size="lg"
+                color={
+                  index === 2
+                    ? "primary"
+                    : index === siteConfig.navMenuItems.length - 1
+                    ? "danger"
+                    : "foreground"
+                }
+                onClick={handleCloseMenu}
+              >
+                {item.label}
+              </Link>
+            </NavbarMenuItem>
+          ))}
+          <Link href="/cart" onClick={handleCloseMenu} className="flex items-center gap-2 mt-2">
+            <ShoppingCart className="w-5 h-5" />
+            Cart {cart.length === 0 ? '' : cart.length}
+          </Link>
+        </div>
+      </NavbarMenu>
     </HeroUINavbar>
   );
 };
