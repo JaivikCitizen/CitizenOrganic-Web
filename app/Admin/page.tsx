@@ -25,7 +25,7 @@ const LoginPage = () => {
     setIsSubmitting(true);
 
     // Hardcoded credentials
-    const hardcodedUserName = "Javik";
+    const hardcodedUserName = "Jaivik";
     const hardcodedPassword = "India@1947";
 
     if (

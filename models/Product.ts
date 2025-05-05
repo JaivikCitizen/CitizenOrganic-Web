@@ -1,19 +1,44 @@
-import mongoose, { Schema, model, models } from "mongoose";
+import mongoose from "mongoose";
 
-const ProductSchema = new Schema(
-  {
-    name: { type: String, required: true },
-    category: { type: String, required: true },
-    subCategory: { type: String },
-    price: { type: String, required: true }, // e.g., "₹120 / kg" or "₹50 / 500g"
-    farmerName: { type: String, required: true },
-    farmerDetails: { type: String, required: true },
-    productDetails: { type: String, required: true },
-    image: { type: String, required: true }, // Cloudinary image URL
+const productSchema = new mongoose.Schema({
+  name: {
+    type: String,
+    required: true,
   },
-  { timestamps: true }
-);
+  category: {
+    type: String,
+    required: true,
+  },
+  subcategory: {
+    type: String,
+    required: false,
+  },
+  price: {
+    type: Number,
+    required: true,
+  },
+  unit: {
+    type: String,
+    required: true,
+  },
+  farmerName: {
+    type: String,
+    required: true,
+  },
+  farmerDetails: {
+    type: String,
+    required: true,
+  },
+  productDetails: {
+    type: String,
+    required: true,
+  },
+  image: {
+    type: String,
+    required: true,
+  },
+}, {
+  timestamps: true,
+});
 
-const Product = models.Product || model("Product", ProductSchema);
-
-export default Product;
+export default mongoose.models.Product || mongoose.model("Product", productSchema);

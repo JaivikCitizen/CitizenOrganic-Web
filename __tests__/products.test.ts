@@ -3,22 +3,34 @@ import mongoose from 'mongoose';
 import Product from '../models/Product';
 
 describe('Product Model Test', () => {
-  // Connect once before all tests
   beforeAll(async () => {
-    await mongoose.connect(process.env.MONGODB_URI_TEST || 'mongodb://localhost:27017/test', {
-      serverSelectionTimeoutMS: 30000,
-    });
+    try {
+      await mongoose.connect(process.env.MONGODB_URI_TEST || 'mongodb://localhost:27017/test', {
+        serverSelectionTimeoutMS: 30000,
+      });
+    } catch (error) {
+      console.error('Database connection error:', error);
+      throw error;
+    }
   }, 30000);
 
-  // Cleanup after all tests
   afterAll(async () => {
-    await mongoose.connection.dropDatabase();
-    await mongoose.connection.close();
+    try {
+      await mongoose.connection.dropDatabase();
+      await mongoose.connection.close();
+    } catch (error) {
+      console.error('Database cleanup error:', error);
+      throw error;
+    }
   }, 30000);
 
-  // Clear products before each test
   beforeEach(async () => {
-    await Product.deleteMany({});
+    try {
+      await Product.deleteMany({});
+    } catch (error) {
+      console.error('Collection cleanup error:', error);
+      throw error;
+    }
   });
 
   it('should create & save product successfully', async () => {
@@ -34,8 +46,24 @@ describe('Product Model Test', () => {
     });
     
     const savedProduct = await validProduct.save();
+    
+    // More comprehensive assertions
+    expect(savedProduct).toBeDefined();
     expect(savedProduct._id).toBeDefined();
     expect(savedProduct.name).toBe(validProduct.name);
-    expect(savedProduct.price).toBe(40);
+    expect(savedProduct.category).toBe(validProduct.category);
+    expect(savedProduct.price).toBe(validProduct.price);
+    expect(savedProduct.unit).toBe(validProduct.unit);
+    expect(savedProduct.farmerName).toBe(validProduct.farmerName);
+    expect(savedProduct.farmerDetails).toBe(validProduct.farmerDetails);
+    expect(savedProduct.productDetails).toBe(validProduct.productDetails);
+    expect(savedProduct.image).toBe(validProduct.image);
+  });
+
+  // Add negative test case
+  it('should fail to save product without required fields', async () => {
+    const productWithoutRequired = new Product({});
+    
+    await expect(productWithoutRequired.save()).rejects.toThrow();
   });
 });

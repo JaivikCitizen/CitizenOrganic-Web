@@ -55,21 +55,29 @@ export default function ProductManagementPage() {
   const handleImageUpload = async (file: File) => {
     const formData = new FormData();
     formData.append("file", file);
-    formData.append("upload_preset", "Jaivik");
+    formData.append("upload_preset", process.env.NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET || "Jaivik");
 
     try {
+      const cloudName = process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME;
       const response = await fetch(
-        `https://api.cloudinary.com/v1_1/${process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME}/image/upload`,
+        `https://api.cloudinary.com/v1_1/${cloudName}/image/upload`,
         {
           method: "POST",
           body: formData,
         }
       );
+      
+      if (!response.ok) {
+        const errorData = await response.json();
+        console.error("Cloudinary upload failed:", errorData);
+        throw new Error(`Upload failed: ${errorData.message}`);
+      }
+      
       const data = await response.json();
       return data.secure_url;
     } catch (error) {
       console.error("Error uploading image:", error);
-      return null;
+      throw error;
     }
   };
 
@@ -78,30 +86,28 @@ export default function ProductManagementPage() {
     setIsSubmitting(true);
 
     try {
-      let imageUrl = formData.image;
-
       if (selectedImage) {
-        imageUrl = await handleImageUpload(selectedImage);
-        if (!imageUrl) throw new Error("Failed to upload image");
+        const imageUrl = await handleImageUpload(selectedImage);
+        if (!imageUrl) {
+          throw new Error("Image upload failed");
+        }
+        formData.image = imageUrl;
       }
-
-      const productData = {
-        ...formData,
-        image: imageUrl,
-      };
 
       const url = editingProduct
         ? `/api/products/${editingProduct._id}`
         : "/api/products";
-      const method = editingProduct ? "PUT" : "POST";
 
       const response = await fetch(url, {
-        method,
+        method: editingProduct ? "PUT" : "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(productData),
+        body: JSON.stringify(formData),
       });
 
-      if (!response.ok) throw new Error("Failed to save product");
+      if (!response.ok) {
+        const error = await response.json();
+        throw new Error(error.message || "Failed to save product");
+      }
 
       setFormData({
         name: "",
