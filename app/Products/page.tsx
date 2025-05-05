@@ -1,8 +1,5 @@
 "use client";
-
 import { useEffect, useState } from "react";
-
-
 type Product = {
   _id: string;
   name: string;
