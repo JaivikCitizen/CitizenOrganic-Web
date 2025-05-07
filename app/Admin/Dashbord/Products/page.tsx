@@ -25,6 +25,7 @@ export default function ProductManagementPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [selectedImage, setSelectedImage] = useState<File | null>(null);
   const [editingProduct, setEditingProduct] = useState<Product | null>(null);
+  const [error, setError] = useState<string | null>(null);
 
   const [formData, setFormData] = useState({
     name: "",
@@ -53,12 +54,26 @@ export default function ProductManagementPage() {
   };
 
   const handleImageUpload = async (file: File) => {
-    const formData = new FormData();
-    formData.append("file", file);
-    formData.append("upload_preset", process.env.NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET || "Jaivik");
-
     try {
+      const formData = new FormData();
       const cloudName = process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME;
+      const uploadPreset = "Jaivik"; // Must match your Cloudinary upload preset name
+
+      if (!cloudName) {
+        throw new Error("Cloudinary configuration is missing");
+      }
+
+      formData.append("file", file);
+      formData.append("upload_preset", uploadPreset);
+      formData.append("cloud_name", cloudName);
+
+      console.log("Starting image upload to Cloudinary...", {
+        cloudName,
+        uploadPreset,
+        fileSize: file.size,
+        fileType: file.type
+      });
+
       const response = await fetch(
         `https://api.cloudinary.com/v1_1/${cloudName}/image/upload`,
         {
@@ -66,49 +81,79 @@ export default function ProductManagementPage() {
           body: formData,
         }
       );
-      
+
       if (!response.ok) {
         const errorData = await response.json();
         console.error("Cloudinary upload failed:", errorData);
-        throw new Error(`Upload failed: ${errorData.message}`);
+        throw new Error(
+          errorData.error?.message || 
+          errorData.message || 
+          "Failed to upload image"
+        );
       }
-      
+
       const data = await response.json();
+      console.log("Image upload successful:", data.secure_url);
       return data.secure_url;
     } catch (error) {
-      console.error("Error uploading image:", error);
+      console.error("Image upload error:", error);
       throw error;
     }
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setError(null);
     setIsSubmitting(true);
 
     try {
+      // Validate required fields
+      if (!formData.name || !formData.category || !formData.price || !formData.unit) {
+        throw new Error("Please fill all required fields");
+      }
+
+      // Image validation
+      if (!editingProduct && !selectedImage) {
+        throw new Error("Please select an image");
+      }
+
+      let imageUrl = formData.image;
+
+      // Only upload new image if selected or creating new product
       if (selectedImage) {
-        const imageUrl = await handleImageUpload(selectedImage);
+        imageUrl = await handleImageUpload(selectedImage);
         if (!imageUrl) {
           throw new Error("Image upload failed");
         }
-        formData.image = imageUrl;
       }
+
+      const productData = {
+        ...formData,
+        price: Number(formData.price),
+        image: imageUrl,
+      };
 
       const url = editingProduct
         ? `/api/products/${editingProduct._id}`
         : "/api/products";
 
+      console.log("Sending product data:", productData);
+
       const response = await fetch(url, {
         method: editingProduct ? "PUT" : "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
+        body: JSON.stringify(productData),
       });
 
+      const responseData = await response.json();
+
       if (!response.ok) {
-        const error = await response.json();
-        throw new Error(error.message || "Failed to save product");
+        throw new Error(responseData.error || "Failed to save product");
       }
 
+      console.log("Product saved successfully:", responseData);
+
+      // Reset form
       setFormData({
         name: "",
         category: "",
@@ -124,7 +169,8 @@ export default function ProductManagementPage() {
       setEditingProduct(null);
       fetchProducts();
     } catch (error) {
-      console.error("Error saving product:", error);
+      console.error("Error:", error);
+      setError(error instanceof Error ? error.message : "An unknown error occurred");
     } finally {
       setIsSubmitting(false);
     }
@@ -135,6 +181,13 @@ export default function ProductManagementPage() {
       <h1 className="text-2xl font-bold mb-4">
         {editingProduct ? "Edit Product" : "Add New Product"}
       </h1>
+
+      {error && (
+        <div className="mb-4 p-4 bg-red-50 border border-red-200 text-red-700 rounded">
+          {error}
+        </div>
+      )}
+
       <form onSubmit={handleSubmit} className="space-y-4">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <Input
@@ -185,12 +238,59 @@ export default function ProductManagementPage() {
             />
           </div>
           <Input
-            type="file"
-            accept="image/*"
+            label="Farmer Name"
+            name="farmerName"
+            value={formData.farmerName}
             onChange={(e) =>
-              setSelectedImage(e.target.files ? e.target.files[0] : null)
+              setFormData({ ...formData, farmerName: e.target.value })
             }
+            required
           />
+          <Textarea
+            label="Farmer Details"
+            name="farmerDetails"
+            value={formData.farmerDetails}
+            onChange={(e) =>
+              setFormData({ ...formData, farmerDetails: e.target.value })
+            }
+            required
+          />
+          <Textarea
+            label="Product Details"
+            name="productDetails"
+            value={formData.productDetails}
+            onChange={(e) =>
+              setFormData({ ...formData, productDetails: e.target.value })
+            }
+            required
+          />
+          <div className="space-y-2">
+            <label className="block text-sm font-medium text-gray-700">
+              Product Image {!editingProduct && <span className="text-red-500">*</span>}
+            </label>
+            <Input
+              type="file"
+              accept="image/*"
+              onChange={(e) => {
+                const file = e.target.files?.[0];
+                if (file) {
+                  if (file.size > 5 * 1024 * 1024) { // 5MB limit
+                    setError("Image size should be less than 5MB");
+                    e.target.value = '';
+                    return;
+                  }
+                  setSelectedImage(file);
+                  setError(null);
+                }
+              }}
+              required={!editingProduct}
+            />
+            {selectedImage && (
+              <p className="text-sm text-gray-500">
+                Selected: {selectedImage.name}
+              </p>
+            )}
+          </div>
         </div>
         <Button
           type="submit"

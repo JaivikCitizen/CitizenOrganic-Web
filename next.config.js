@@ -4,8 +4,8 @@ const nextConfig = {
       remotePatterns: [
         {
           protocol: 'https',
-          hostname: 'images.unsplash.com',
-          pathname: '/**',
+          hostname: 'res.cloudinary.com',
+          pathname: '/djavbue37/**',
         },
       ],
     },

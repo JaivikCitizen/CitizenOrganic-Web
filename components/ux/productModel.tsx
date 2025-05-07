@@ -45,6 +45,10 @@ export const ProductModal: React.FC<ProductModalProps> = ({ products }) => {
               src={product.image}
               alt={product.name}
               className="w-full h-48 object-contain rounded-xl pt-5"
+              onError={(e) => {
+                e.currentTarget.src = "/placeholder-image.jpg"; // Add a placeholder image
+              }}
+              priority={true} // For important images above the fold
             />
             <div className="p-4 flex-row h-1/4">
               <h3 className="text-lg font-semibold dark:text-white text-gray-800">
@@ -146,6 +150,9 @@ export const ProductModal: React.FC<ProductModalProps> = ({ products }) => {
                         width={500}
                         height={300}
                         src={selectedProduct.image}
+                        onError={(e) => {
+                          e.currentTarget.src = "/placeholder-image.jpg";
+                        }}
                       />
                     </div>
                     <Divider />
