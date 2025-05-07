@@ -15,8 +15,6 @@ export default function ProductPage() {
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
   const { cart, addToCart, updateQuantity } = useCart();
 
-  const cartItemCount = cart.reduce((total, item) => total + item.quantity, 0);
-
   const getQuantity = (productId: string) => {
     const item = cart.find((item) => item._id === productId);
     return item ? item.quantity : 0;

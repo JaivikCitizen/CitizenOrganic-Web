@@ -43,7 +43,6 @@ export default function CheckoutPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-
     const { name, mobile, email, address, pincode } = formData;
 
     setIsSubmitting(true);
@@ -55,7 +54,7 @@ export default function CheckoutPage() {
       address: `${address}, ${pincode}`,
       pincode,
       cart: cart.map((item) => ({
-        id: item.id,
+        _id: item._id, // Use _id instead of id
         name: item.name,
         price: item.price,
         quantity: item.quantity,

@@ -3,7 +3,6 @@
 import { useState, useEffect } from "react";
 import { Input, Textarea } from "@heroui/input";
 import { Button } from "@heroui/button";
-import { useRouter } from "next/navigation";
 import Image from "next/image";
 
 interface Product {
@@ -20,7 +19,6 @@ interface Product {
 }
 
 export default function ProductManagementPage() {
-  const router = useRouter();
   const [products, setProducts] = useState<Product[]>([]);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [selectedImage, setSelectedImage] = useState<File | null>(null);

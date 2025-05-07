@@ -1,7 +1,7 @@
 import emailjs from '@emailjs/browser';
 
 export interface CartItem {
-  id: number;
+  _id: string;  // Match the MongoDB document _id
   name: string;
   price: number;
   quantity: number;

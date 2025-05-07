@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from "next/server";
+import { NextResponse } from "next/server";
 import connectToDatabase from "@/lib/Mongodb";
 import Product from "@/models/Product";
 import { v2 as cloudinary } from "cloudinary";
