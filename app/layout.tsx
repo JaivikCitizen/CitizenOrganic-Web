@@ -9,6 +9,7 @@ import { fontSans } from "@/config/fonts";
 import { Navbar } from "@/components/navbar";
 import Footer from "@/components/footer";
 import { CartProvider } from "@/context/CartContext";
+import Ribbion from "@/components/ui/ribbion";
 
 export const metadata: Metadata = {
   title: {
@@ -46,6 +47,7 @@ export default function RootLayout({
           <CartProvider>
           <div className="relative flex-col h-screen">
             <Navbar />
+            <Ribbion/>
             <main className="">
               {children}
             </main>

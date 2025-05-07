@@ -140,6 +140,7 @@ export default function Home() {
     <p className="text-center text-white mt-6">Loading...</p>
   )}
 </div>
+
     </div>
   );
 }

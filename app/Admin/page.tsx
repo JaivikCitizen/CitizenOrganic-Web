@@ -64,6 +64,7 @@ const LoginPage = () => {
             required
           />
           {error && <p className="text-red-500 text-sm">{error}</p>}
+          {error && <p className="text-red-500 text-sm">If you have Forgotten you UserName or Password Contact Developer Rishabh Ranjan </p>}
           <Button
             type="submit"
             color="primary"

@@ -72,12 +72,6 @@ export default function CheckoutPage() {
 
   return (
     <div className="relative">
-      {isSubmitting && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-          <div className="text-white text-lg font-semibold">Submitting Order...</div>
-        </div>
-      )}
-
       <div className="max-w-2xl mx-auto p-6 mt-10 bg-white dark:bg-slate-900 shadow-lg rounded-xl relative z-10">
         <h1 className="text-3xl font-bold mb-6 text-center text-gray-800 dark:text-white">
           Checkout

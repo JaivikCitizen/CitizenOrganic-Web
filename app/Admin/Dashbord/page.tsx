@@ -25,7 +25,7 @@ const DashboardPage = () => {
   }, [router]);
 
   return (
-    <div className="flex flex-col items-center justify-center min-h-screen bg-gray-100 dark:bg-gray-900 p-4">
+    <div className="flex flex-col items-center justify-center bg-gray-100 dark:bg-gray-900 p-4">
       <div className="w-full flex justify-end mb-4">
         <Button color="danger" size="lg" onClick={logouthandler}>
           Logout

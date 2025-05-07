@@ -57,9 +57,9 @@ export async function POST(request: Request) {
 
     return NextResponse.json(product, { status: 201 });
   } catch (error) {
-    console.error('❌ Error in POST:', error);
+    console.error('❌ Error in POST:', error); // This will show up in Vercel logs
     return NextResponse.json(
-      { error: "Failed to create product" },
+      { error: error instanceof Error ? error.message : "Failed to create product" },
       { status: 500 }
     );
   }

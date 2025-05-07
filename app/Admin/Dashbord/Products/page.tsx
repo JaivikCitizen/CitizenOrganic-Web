@@ -163,7 +163,6 @@ export default function ProductManagementPage() {
             image: imageUrl,
           };
 
-      console.log("Sending product data:", productData);
 
       const response = await fetch(url, {
         method: editingProduct ? "PATCH" : "POST", // Use PATCH for partial updates
@@ -249,6 +248,7 @@ export default function ProductManagementPage() {
             }
             required
           />
+          <br/>
           <Input
             label="Category"
             name="category"
@@ -267,6 +267,7 @@ export default function ProductManagementPage() {
             }
           />
           <div className="flex gap-2">
+            
             <Input
               label="Price"
               name="price"
@@ -287,6 +288,7 @@ export default function ProductManagementPage() {
               required
             />
           </div>
+          <br/>
           <Input
             label="Farmer Name"
             name="farmerName"
@@ -315,6 +317,7 @@ export default function ProductManagementPage() {
             required
           />
           <div className="space-y-2">
+          <br/>
             <label className="block text-sm font-medium text-gray-700">
               Product Image {!editingProduct && <span className="text-red-500">*</span>}
             </label>
