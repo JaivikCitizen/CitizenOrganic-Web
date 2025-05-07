@@ -1,20 +1,16 @@
 import { NextResponse } from "next/server";
-import { NextRequest } from "next/server";
 import connectToDatabase from "@/lib/Mongodb";
 import Product from "@/models/Product";
 
-interface RouteParams {
-  params: {
-    id: string;
-  };
-}
-
-export async function PUT(req: NextRequest, context: RouteParams) {
+export async function PUT(
+  request: Request,
+  { params }: { params: { id: string } }
+) {
   await connectToDatabase();
   try {
-    const body = await req.json();
+    const body = await request.json();
     const product = await Product.findByIdAndUpdate(
-      context.params.id,
+      params.id,
       body,
       { new: true }
     );
@@ -28,10 +24,13 @@ export async function PUT(req: NextRequest, context: RouteParams) {
   }
 }
 
-export async function DELETE(req: NextRequest, context: RouteParams) {
+export async function DELETE(
+  request: Request,
+  { params }: { params: { id: string } }
+) {
   await connectToDatabase();
   try {
-    const deletedProduct = await Product.findByIdAndDelete(context.params.id);
+    const deletedProduct = await Product.findByIdAndDelete(params.id);
     if (!deletedProduct) {
       return NextResponse.json({ error: "Product not found" }, { status: 404 });
     }
@@ -42,12 +41,15 @@ export async function DELETE(req: NextRequest, context: RouteParams) {
   }
 }
 
-export async function PATCH(req: NextRequest, context: RouteParams) {
+export async function PATCH(
+  request: Request,
+  { params }: { params: { id: string } }
+) {
   await connectToDatabase();
   try {
-    const body = await req.json();
+    const body = await request.json();
     const product = await Product.findByIdAndUpdate(
-      context.params.id,
+      params.id,
       { $set: body },
       { new: true }
     );
