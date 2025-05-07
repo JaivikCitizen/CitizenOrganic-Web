@@ -43,6 +43,22 @@ export default function ProductManagementPage() {
     fetchProducts();
   }, []);
 
+  useEffect(() => {
+    if (editingProduct) {
+      setFormData({
+        name: editingProduct.name,
+        category: editingProduct.category,
+        subCategory: editingProduct.subCategory || "",
+        price: editingProduct.price.toString(),
+        unit: editingProduct.unit,
+        farmerName: editingProduct.farmerName,
+        farmerDetails: editingProduct.farmerDetails,
+        productDetails: editingProduct.productDetails,
+        image: editingProduct.image,
+      });
+    }
+  }, [editingProduct]);
+
   const fetchProducts = async () => {
     try {
       const response = await fetch("/api/products");
@@ -107,19 +123,9 @@ export default function ProductManagementPage() {
     setIsSubmitting(true);
 
     try {
-      // Validate required fields
-      if (!formData.name || !formData.category || !formData.price || !formData.unit) {
-        throw new Error("Please fill all required fields");
-      }
-
-      // Image validation
-      if (!editingProduct && !selectedImage) {
-        throw new Error("Please select an image");
-      }
-
       let imageUrl = formData.image;
 
-      // Only upload new image if selected or creating new product
+      // Only upload new image if selected
       if (selectedImage) {
         imageUrl = await handleImageUpload(selectedImage);
         if (!imageUrl) {
@@ -127,20 +133,42 @@ export default function ProductManagementPage() {
         }
       }
 
-      const productData = {
-        ...formData,
-        price: Number(formData.price),
-        image: imageUrl,
-      };
+      // When editing, only include changed fields
+      const changedFields: Partial<typeof formData> = {};
+      if (editingProduct) {
+        Object.keys(formData).forEach((key) => {
+          const k = key as keyof typeof formData;
+          if (formData[k] !== editingProduct[k as keyof Product]) {
+            changedFields[k] = formData[k];
+          }
+        });
+        // Convert price to number if it was changed
+        if (changedFields.price) {
+          changedFields.price = String(changedFields.price);
+        }
+      } else {
+        // For new products, validate all required fields
+        if (!formData.name || !formData.category || !formData.price || !formData.unit) {
+          throw new Error("Please fill all required fields");
+        }
+      }
 
       const url = editingProduct
         ? `/api/products/${editingProduct._id}`
         : "/api/products";
 
+      const productData = editingProduct
+        ? changedFields // Send only changed fields for edit
+        : {
+            ...formData,
+            price: Number(formData.price),
+            image: imageUrl,
+          };
+
       console.log("Sending product data:", productData);
 
       const response = await fetch(url, {
-        method: editingProduct ? "PUT" : "POST",
+        method: editingProduct ? "PATCH" : "POST", // Use PATCH for partial updates
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(productData),
       });
@@ -151,9 +179,7 @@ export default function ProductManagementPage() {
         throw new Error(responseData.error || "Failed to save product");
       }
 
-      console.log("Product saved successfully:", responseData);
-
-      // Reset form
+      // Reset form and refresh products
       setFormData({
         name: "",
         category: "",
@@ -176,11 +202,37 @@ export default function ProductManagementPage() {
     }
   };
 
+  const handleCancelEdit = () => {
+    setEditingProduct(null);
+    setFormData({
+      name: "",
+      category: "",
+      subCategory: "",
+      price: "",
+      unit: "kg",
+      farmerName: "",
+      farmerDetails: "",
+      productDetails: "",
+      image: "",
+    });
+    setSelectedImage(null);
+  };
+
   return (
     <div className="p-6">
-      <h1 className="text-2xl font-bold mb-4">
-        {editingProduct ? "Edit Product" : "Add New Product"}
-      </h1>
+      <div className="flex justify-between items-center mb-4">
+        <h1 className="text-2xl font-bold">
+          {editingProduct ? `Edit Product: ${editingProduct.name}` : "Add New Product"}
+        </h1>
+        {editingProduct && (
+          <Button
+            color="secondary"
+            onClick={handleCancelEdit}
+          >
+            Cancel Edit
+          </Button>
+        )}
+      </div>
 
       {error && (
         <div className="mb-4 p-4 bg-red-50 border border-red-200 text-red-700 rounded">
