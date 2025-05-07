@@ -3,70 +3,80 @@
 import { useCart } from "@/context/CartContext";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
+import { Button, ButtonGroup } from "@heroui/button";
 
 export default function CartPage() {
   const { cart, total, removeFromCart, updateQuantity } = useCart();
   const router = useRouter();
 
-  const handleCheckout = () => {
-    router.push("/checkout"); // Redirect to a thank-you page after checkout
-  };
-  console.log(cart);
-  
   return (
     <div className="p-6">
-      <h1 className="text-3xl font-bold mb-6 text-center">Your Cart</h1>
+      <h1 className="text-3xl font-bold mb-6">Shopping Cart</h1>
       {cart.length === 0 ? (
-        <p className="text-center text-lg">Your cart is empty.</p>
+        <div className="text-center">
+          <p className="text-xl mb-4">Your cart is empty</p>
+          <Link href="/Products">
+            <Button color="primary">Continue Shopping</Button>
+          </Link>
+        </div>
       ) : (
-        <div className="max-w-4xl mx-auto">
-          <div className="space-y-6">
-            {cart.map((item) => (
-              <div
-                key={item.id}
-                className="flex items-center justify-between bg-white dark:bg-gray-800 shadow-md rounded-lg p-4"
-              >
-                <div className="flex items-center space-x-4">
-                  <Image
-                    src={`/${item.name}.jpg`} // Replace with actual image path
-                    alt={item.name}
-                    width={80}
-                    height={80}
-                    className="rounded-lg"
-                  />
-                  <div>
-                    <h2 className="text-lg font-semibold">{item.name}</h2>
-                    <p className="text-blue-500">₹{item.price} /KG</p>
-                  </div>
-                </div>
-                <div className="flex items-center space-x-4">
-                  <input
-                    type="number"
-                    value={item.quantity}
-                    onChange={(e) =>
-                      updateQuantity(item.id, parseInt(e.target.value) || 1)
-                    }
-                    className="w-16 border rounded-lg text-center"
-                  />
-                  <button
-                    onClick={() => removeFromCart(item.id)}
-                    className="text-red-500 hover:underline"
-                  >
-                    Remove
-                  </button>
+        <div className="grid grid-cols-1 gap-4">
+          {cart.map((item) => (
+            <div 
+              key={`cart-item-${item.id}`} 
+              className="flex justify-between items-center p-4 bg-white rounded-lg shadow"
+            >
+              <div className="flex items-center gap-4">
+                <Image
+                  src={item.image || '/placeholder.png'}
+                  alt={item.name}
+                  width={80}
+                  height={80}
+                  className="rounded-md"
+                />
+                <div>
+                  <h3 className="font-semibold">{item.name}</h3>
+                  <p className="text-green-600">₹{item.price}</p>
                 </div>
               </div>
-            ))}
-          </div>
-          <div className="mt-8 p-4 bg-gray-100 dark:bg-gray-700 rounded-lg shadow-md">
-            <h2 className="text-xl font-bold">Cart Summary</h2>
-            <p className="text-lg mt-2">Total: ₹{total}</p>
-            <button
-              onClick={handleCheckout}
-              className="mt-4 w-full bg-green-500 text-white py-2 px-4 rounded-lg hover:bg-green-600"
+              <div className="flex items-center gap-4">
+                <ButtonGroup>
+                  <Button
+                    onClick={() => updateQuantity(item.id, item.quantity - 1)}
+                  >
+                    -
+                  </Button>
+                  <Button>{item.quantity}</Button>
+                  <Button
+                    onClick={() => updateQuantity(item.id, item.quantity + 1)}
+                  >
+                    +
+                  </Button>
+                </ButtonGroup>
+                <Button 
+                  color="danger"
+                  variant="ghost"
+                  onClick={() => removeFromCart(item.id)}
+                >
+                  Remove
+                </Button>
+              </div>
+            </div>
+          ))}
+          
+          <div className="mt-6 p-4 bg-white rounded-lg shadow">
+            <div className="flex justify-between mb-4">
+              <span className="font-semibold">Total:</span>
+              <span className="font-bold">₹{total}</span>
+            </div>
+            <Button
+              color="primary"
+              className="w-full"
+              onClick={() => router.push('/checkout')}
             >
               Proceed to Checkout
-            </button>
+            </Button>
           </div>
         </div>
       )}

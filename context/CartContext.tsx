@@ -6,6 +6,7 @@ export interface CartItem {
   id: number;
   name: string;
   price: number;
+  image?: string; // Optional property for image URL
   quantity: number;
 }
 
