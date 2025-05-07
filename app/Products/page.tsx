@@ -6,19 +6,7 @@ import Image from "next/image";
 import { Button, ButtonGroup } from "@heroui/button";
 import { Divider } from "@heroui/divider";
 import Link from "next/link";
-
-type Product = {
-  _id: string;
-  name: string;
-  image: string;
-  price: string | number;
-  farmerName: string;
-  category: string;
-  subCategory?: string;
-  farmerDetails: string;
-  productDetails: string;
-  unit: string;
-};
+import type { Product, CartItem } from "@/types/index";
 
 export default function ProductPage() {
   const [products, setProducts] = useState<Product[]>([]);
@@ -30,8 +18,20 @@ export default function ProductPage() {
   const cartItemCount = cart.reduce((total, item) => total + item.quantity, 0);
 
   const getQuantity = (productId: string) => {
-    const item = cart.find((item) => Number(item.id) === Number(productId));
+    const item = cart.find((item) => item._id === productId);
     return item ? item.quantity : 0;
+  };
+
+  const handleAddToCart = (product: Product) => {
+    const cartItem: CartItem = {
+      _id: product._id,
+      name: product.name,
+      price: product.price,
+      quantity: 1,
+      image: product.image,
+      unit: product.unit
+    };
+    addToCart(cartItem);
   };
 
   useEffect(() => {
@@ -76,6 +76,7 @@ export default function ProductPage() {
 
   return (
     <div className="p-6">
+      {/* Header with cart */}
       <div className="flex justify-between items-center mb-4">
         <h1 className="text-2xl font-bold">Products</h1>
         <div className="relative">
@@ -84,11 +85,13 @@ export default function ProductPage() {
               <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
               </svg>
-              Cart ({cartItemCount})
+              Cart {cart.length === 0 ? '' : cart.length}
             </Button>
           </Link>
         </div>
       </div>
+
+      {/* Products grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {products.map((product) => (
           <div
@@ -113,34 +116,20 @@ export default function ProductPage() {
               {getQuantity(product._id) === 0 ? (
                 <Button
                   color="primary"
-                  onClick={() =>
-                    addToCart({
-                      id: Number(product._id),
-                      name: product.name,
-                      price: Number(product.price),
-                      quantity: 1,
-                    })
-                  }
+                  onClick={() => handleAddToCart(product)}
                 >
                   Add to Cart
                 </Button>
               ) : (
                 <ButtonGroup>
                   <Button
-                    onClick={() =>
-                      updateQuantity(
-                        Number(product._id),
-                        Math.max(0, getQuantity(product._id) - 1)
-                      )
-                    }
+                    onClick={() => updateQuantity(product._id, Math.max(0, getQuantity(product._id) - 1))}
                   >
                     -
                   </Button>
                   <Button>{getQuantity(product._id)}</Button>
                   <Button
-                    onClick={() =>
-                      updateQuantity(Number(product._id), getQuantity(product._id) + 1)
-                    }
+                    onClick={() => updateQuantity(product._id, getQuantity(product._id) + 1)}
                   >
                     +
                   </Button>
@@ -160,6 +149,7 @@ export default function ProductPage() {
         ))}
       </div>
 
+      {/* Product detail modal */}
       <AnimatePresence>
         {selectedProduct && (
           <motion.div
@@ -221,12 +211,7 @@ export default function ProductPage() {
                           <Button
                             color="primary"
                             onClick={() => {
-                              addToCart({
-                                id: Number(selectedProduct._id),
-                                name: selectedProduct.name,
-                                price: Number(selectedProduct.price),
-                                quantity: 1,
-                              });
+                              handleAddToCart(selectedProduct);
                               setSelectedProduct(null);
                             }}
                           >
@@ -237,7 +222,7 @@ export default function ProductPage() {
                             <Button
                               onClick={() =>
                                 updateQuantity(
-                                  Number(selectedProduct._id),
+                                  selectedProduct._id,
                                   Math.max(0, getQuantity(selectedProduct._id) - 1)
                                 )
                               }
@@ -248,7 +233,7 @@ export default function ProductPage() {
                             <Button
                               onClick={() =>
                                 updateQuantity(
-                                  Number(selectedProduct._id),
+                                  selectedProduct._id,
                                   getQuantity(selectedProduct._id) + 1
                                 )
                               }

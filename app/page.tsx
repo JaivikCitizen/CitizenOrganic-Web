@@ -96,7 +96,7 @@ export default function Home() {
           <br />
           At Citizen Jaivik, we bring you healthy and chemical-free vegetables straight from the farm. We believe that good food starts with good farming. That&apos;s why all our vegetables are 100% organic - grown without harmful pesticides or chemicals.
         </div>
-        <Link href="/vegetables">
+        <Link href="/Products">
           <button className=" bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-xl shadow-lg transition-transform transform hover:scale-105 mt-6 flex items-center gap-2 bottom-35 right-10 translate-y-4 sm:my-2">
             <ShoppingCart className="w-5 h-5" />
             Buy Now

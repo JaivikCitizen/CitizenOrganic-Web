@@ -1,51 +1,42 @@
-'use client';
-import React, { createContext, useContext, useState, useEffect } from "react";
+"use client";
+import { createContext, useContext, useState, useEffect, ReactNode } from "react";
+import type { CartItem } from "@/types/index";
 
-// Exporting CartItem so it can be imported in other files
-export interface CartItem {
-  id: number;
-  name: string;
-  price: number;
-  image?: string; // Optional property for image URL
-  quantity: number;
-}
-
-interface CartContextProps {
+interface CartContextType {
   cart: CartItem[];
-  total: number;
   addToCart: (item: CartItem) => void;
-  removeFromCart: (id: number) => void;
-  updateQuantity: (id: number, quantity: number) => void;
-  setDeliveryAddress: (address: string) => void;
-  deliveryAddress: string;
+  updateQuantity: (productId: string, quantity: number) => void;
+  removeFromCart: (productId: string) => void;
   clearCart: () => void;
+  total: number;
 }
 
-const CartContext = createContext<CartContextProps | undefined>(undefined);
+const CartContext = createContext<CartContextType | undefined>(undefined);
 
-export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+export function CartProvider({ children }: { children: ReactNode }) {
   const [cart, setCart] = useState<CartItem[]>([]);
-  const [deliveryAddress, setDeliveryAddress] = useState<string>("");
+  const [isClient, setIsClient] = useState(false);
 
-  // Load cart from localStorage on mount
   useEffect(() => {
-    const storedCart = localStorage.getItem("cart");
-    if (storedCart) {
-      setCart(JSON.parse(storedCart));
+    setIsClient(true);
+    const savedCart = localStorage.getItem('cart');
+    if (savedCart) {
+      setCart(JSON.parse(savedCart));
     }
   }, []);
 
-  // Save cart to localStorage whenever it changes
   useEffect(() => {
-    localStorage.setItem("cart", JSON.stringify(cart));
-  }, [cart]);
+    if (isClient) {
+      localStorage.setItem('cart', JSON.stringify(cart));
+    }
+  }, [cart, isClient]);
 
   const addToCart = (item: CartItem) => {
     setCart((prevCart) => {
-      const existingItem = prevCart.find((cartItem) => cartItem.id === item.id);
+      const existingItem = prevCart.find((cartItem) => cartItem._id === item._id);
       if (existingItem) {
         return prevCart.map((cartItem) =>
-          cartItem.id === item.id
+          cartItem._id === item._id
             ? { ...cartItem, quantity: cartItem.quantity + item.quantity }
             : cartItem
         );
@@ -54,19 +45,19 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
     });
   };
 
-  const removeFromCart = (id: number) => {
-    setCart((prevCart) => prevCart.filter((item) => item.id !== id));
-  };
-
-  const updateQuantity = (id: number, quantity: number) => {
+  const updateQuantity = (productId: string, quantity: number) => {
     setCart((prevCart) => {
       if (quantity <= 0) {
-        return prevCart.filter((item) => item.id !== id); // Remove item if quantity is 0
+        return prevCart.filter((item) => item._id !== productId);
       }
       return prevCart.map((item) =>
-        item.id === id ? { ...item, quantity } : item
+        item._id === productId ? { ...item, quantity } : item
       );
     });
+  };
+
+  const removeFromCart = (productId: string) => {
+    setCart((prevCart) => prevCart.filter((item) => item._id !== productId));
   };
 
   const clearCart = () => {
@@ -79,19 +70,17 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
     <CartContext.Provider
       value={{
         cart,
-        total,
         addToCart,
-        removeFromCart,
         updateQuantity,
-        setDeliveryAddress,
-        deliveryAddress,
+        removeFromCart,
         clearCart,
+        total,
       }}
     >
       {children}
     </CartContext.Provider>
   );
-};
+}
 
 export const useCart = () => {
   const context = useContext(CartContext);
