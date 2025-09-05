@@ -1,0 +1,17 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+@tailwind screens;
+@keyframes strokeOrbit {
+  0% {
+    stroke-dashoffset:00;
+  }
+  100% {
+    stroke-dashoffset: -600;
+  }
+}
+
+.animate-stroke {
+  animation: strokeOrbit 4s linear infinite;
+  stroke-linecap: round;
+}

@@ -1,0 +1,12 @@
+# *
+User-agent: *
+Allow: /
+Disallow: /checkout
+Disallow: /Admin
+Disallow: /thank-you
+
+# Host
+Host: https://citizenjaivik.com
+
+# Sitemaps
+Sitemap: https://citizenjaivik.com/sitemap.xml
