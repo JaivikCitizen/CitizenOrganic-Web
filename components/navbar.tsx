@@ -127,13 +127,13 @@ export const Navbar = () => {
       <NavbarContent className="hidden md:flex basis-1/5 md:basis-full" justify="end">
         <NavbarItem className="hidden md:flex gap-2">
           <Link isExternal aria-label="Instagram" href={siteConfig.links.instagram}>
-            <InstagramIcon className="text-default-500" />
+            <InstagramIcon className="text-pink-500" />
           </Link>
           <Link isExternal aria-label="Facebook" href={siteConfig.links.facebook}>
-            <FacebookIcon className="text-default-500" />
+            <FacebookIcon className="text-blue-500" />
           </Link>
           <Link isExternal aria-label="Twitter" href={siteConfig.links.twitter}>
-            <TwitterIcon className="text-default-500" />
+            <TwitterIcon className="text-blue-600" />
           </Link>
           <ThemeSwitch />
         </NavbarItem>

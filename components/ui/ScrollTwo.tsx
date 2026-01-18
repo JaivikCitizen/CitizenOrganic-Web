@@ -75,7 +75,7 @@ export const InfiniteMovingHome = ({
     <div
       ref={containerRef}
       className={cn(
-        "scroller relative z-20 max-w-7xl overflow-hidden [mask-image:linear-gradient(to_right,transparent,white_1%,white_99%,transparent)]",
+        "scroller relative z-20 max-w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent,white_1%,white_99%,transparent)]",
         className,
       )}
     >

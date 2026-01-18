@@ -61,12 +61,18 @@ export default function ProductPageContent() {
         throw new Error("Data received is not an array")
       }
       // Ensure inStock is properly set for all products
-      const productsWithStock = data.map(product => ({
-        ...product,
-        inStock: product.inStock ?? true // Default to true if undefined
-      }))
-      // console.log('Fetched products:', productsWithStock);
-      setProducts(productsWithStock)
+      const productsWithStock = data
+  .map((product) => ({
+    ...product,
+    inStock: product.inStock ?? true, // default true
+  }))
+  .sort((a, b) => {
+    // inStock true first, false later
+    return Number(b.inStock) - Number(a.inStock)
+  })
+
+setProducts(productsWithStock)
+
     } catch (err) {
       console.error('Error fetching products:', err);
       setError(err instanceof Error ? err.message : "Failed to fetch products")

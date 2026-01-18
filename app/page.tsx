@@ -119,7 +119,7 @@ export default function Home() {
         items={testimonials}
         direction="left"
         speed="normal"
-        className="my-4"
+        className="my-4 w-full"
       />
 
       {/* 3rd Section: Homeblog Section */}
