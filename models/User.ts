@@ -95,12 +95,13 @@ userSchema.methods.comparePassword = async function (
 
 // Transform JSON output
 userSchema.set('toJSON', {
-  transform: function (doc, ret) {
-    ret.id = ret._id;
-    delete ret._id;
-    delete ret.password;
-    return ret;
-  },
+  transform: function (_doc, ret: any) {
+  ret.id = ret._id?.toString();
+  delete ret._id;
+  delete ret.password;
+  return ret;
+}
+
 });
 
 // Create model

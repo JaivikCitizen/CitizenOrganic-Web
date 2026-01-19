@@ -1,8 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { getServerSession } from 'next-auth';
 import connectToDatabase from '@/lib/Mongodb';
 import Order from '@/models/Order';
 import { authOptions } from '@/app/api/auth/[...nextauth]/route';
+import { auth } from '@/auth';
 
 // POST - Create new order
 export async function POST(request: NextRequest) {
@@ -10,7 +10,7 @@ export async function POST(request: NextRequest) {
     console.log('Creating order...');
     await connectToDatabase();
     
-    const session = await getServerSession(authOptions);
+    const session = await auth();
     const body = await request.json();
     
     console.log('Request body:', JSON.stringify(body, null, 2));
@@ -120,7 +120,7 @@ export async function GET(request: NextRequest) {
   try {
     await connectToDatabase();
     
-    const session = await getServerSession(authOptions);
+    const session = await auth();
     const { searchParams } = new URL(request.url);
     
     const page = parseInt(searchParams.get('page') || '1');
