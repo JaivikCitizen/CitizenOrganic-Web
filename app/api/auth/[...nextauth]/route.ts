@@ -39,7 +39,13 @@ const authOptions = {
         if (!creds.email && !creds.mobile) throw new Error('Email or mobile number is required');
 
 
-        const user = await Users.findOne(query).select('+password');
+        const query: any = {};
+
+if (creds.email) query.email = creds.email;
+if (creds.mobile) query.mobile = creds.mobile;
+
+const user = await Users.findOne(query).select('+password');
+
         if (!user) throw new Error('Invalid credentials');
 
         const isPasswordValid = await user.comparePassword(credentials.password);

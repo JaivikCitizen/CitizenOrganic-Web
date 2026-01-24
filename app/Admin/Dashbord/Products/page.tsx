@@ -248,54 +248,54 @@ export default function ProductManagementPage() {
     }
   };
 
-  const toggleInStock = async (productId: string) => {
-    try {
-      const currentProduct = products.find(p => p._id === productId);
-      if (!currentProduct) {
-        throw new Error("Product not found");
-      }
+const toggleInStock = async (productId: string) => {
+  const currentProduct = products.find(p => p._id === productId);
 
-      const newStatus = !currentProduct.inStock;
-      console.log('Toggling stock status:', { 
-        productId, 
-        currentStatus: currentProduct.inStock, 
-        newStatus 
-      });
+  if (!currentProduct) {
+    console.warn("Product missing locally, refetching...");
+    await fetchProducts();
+    return;
+  }
 
-      // Update database
-      const response = await fetch(`/api/products/${productId}`, {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ inStock: newStatus }),
-      });
+  const newStatus = !currentProduct.inStock;
 
-      if (!response.ok) {
-        const errorData = await response.json();
-        throw new Error(errorData.error || "Failed to update stock status");
-      }
+  // Optimistic UI update
+  setProducts(prev =>
+    prev.map(p =>
+      p._id === productId ? { ...p, inStock: newStatus } : p
+    )
+  );
 
-      const updatedProduct = await response.json();
-      console.log('Stock status updated successfully:', updatedProduct);
+  try {
+    const response = await fetch(`/api/products/${productId}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ inStock: newStatus }),
+    });
 
-      // Update local state
-      setProducts(prevProducts => 
-        prevProducts.map(product => 
-          product._id === productId 
-            ? { ...product, inStock: newStatus }
-            : product
+    const text = await response.text();
+
+    if (!response.ok) {
+      throw new Error("Failed to update stock status");
+    }
+
+    // Sync from server if JSON returned
+    if (text) {
+      const updatedProduct = JSON.parse(text);
+      setProducts(prev =>
+        prev.map(p =>
+          p._id === productId ? updatedProduct : p
         )
       );
-
-      setStockStatus(prev => ({
-        ...prev,
-        [productId]: newStatus
-      }));
-
-    } catch (error) {
-      console.error("Error toggling stock status:", error);
-      setError(error instanceof Error ? error.message : "Failed to update stock status");
     }
-  };
+  } catch (error) {
+    console.error("Stock update failed:", error);
+    setError("Failed to update stock status");
+    // rollback
+    await fetchProducts();
+  }
+};
+
 
   const handleCancelEdit = () => {
     setEditingProduct(null);

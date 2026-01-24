@@ -42,49 +42,36 @@ export async function DELETE(
   }
 }
 
+
 export async function PATCH(
-  request: Request,
-  { params }: { params: { id: string } }
+  req: Request,
+  context: { params: Promise<{ id: string }> }
 ) {
-  try {
-    await connectToDatabase();
-    const body = await request.json();
-    
-    // Log the update request
-    console.log('Updating product:', { id: params.id, update: body });
+  await connectToDatabase()
 
-    // First find the product to verify it exists
-    const existingProduct = await Product.findById(params.id);
-    if (!existingProduct) {
-      console.log('Product not found:', params.id);
-      return NextResponse.json({ error: "Product not found" }, { status: 404 });
-    }
+  // ✅ unwrap params
+  const { id } = await context.params
 
-    // Update the product
-    const updatedProduct = await Product.findByIdAndUpdate(
-      params.id,
-      { $set: body },
-      { 
-        new: true, 
-        runValidators: true,
-        upsert: false 
-      }
-    );
+  const body = await req.json()
 
-    if (!updatedProduct) {
-      console.log('Failed to update product:', params.id);
-      return NextResponse.json({ error: "Failed to update product" }, { status: 500 });
-    }
+  console.log("Updating product:", { id, update: body })
 
-    // Log the updated product
-    console.log('Product updated successfully:', updatedProduct);
-    
-    return NextResponse.json(updatedProduct, { status: 200 });
-  } catch (error: unknown) {
-    console.error('Error updating product:', error);
-    const errorMessage = error instanceof Error ? error.message : "Failed to update product";
-    return NextResponse.json({ error: errorMessage }, { status: 500 });
+  const existingProduct = await Product.findById(id)
+
+  if (!existingProduct) {
+    return NextResponse.json(
+      { error: "Product not found" },
+      { status: 404 }
+    )
   }
+
+  Object.assign(existingProduct, body)
+  await existingProduct.save()
+
+  return NextResponse.json(
+    { success: true, product: existingProduct },
+    { status: 200 }
+  )
 }
 
 export async function GET(
