@@ -6,6 +6,7 @@ import GoogleProvider from 'next-auth/providers/google';
 import connectToDatabase from '@/lib/Mongodb';
 import Users from '@/models/User';
 
+
 const authOptions = {
   providers: [
     GoogleProvider({
@@ -142,4 +143,4 @@ const user = await Users.findOne(query).select('+password');
 
 const handler = NextAuth(authOptions);
 export { handler as GET, handler as POST };
-export { authOptions };
+
