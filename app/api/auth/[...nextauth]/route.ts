@@ -7,7 +7,7 @@ import connectToDatabase from '@/lib/Mongodb';
 import Users from '@/models/User';
 
 
-const authOptions = {
+export const authOptions = {
   providers: [
     GoogleProvider({
       clientId: process.env.GOOGLE_CLIENT_ID as string,
